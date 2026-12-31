@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ceb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KENTOYNIBAI | Reggae Bisaya & Rock Vibes</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+    <!-- Background Music (Sakto nga Direct MP3 Link) -->
+  <audio id="bgMusic" src="https://files.catbox.moe/q42j6v.mp3" controls autoplay loop preload="auto" style="position:fixed; bottom:14px; right:14px; z-index:99999; height:38px; border-radius:20px; box-shadow:0 0 15px #00ff66;"></audio>
+
+
+  <div id="beatBackground" class="beat-bg">
+    <div class="orb orb-g"></div>
+    <div class="orb orb-y"></div>
+    <div class="orb orb-r"></div>
+  </div>
+
+  <button type="button" id="audioBtn" class="audio-btn">▶️ CLICK TO PLAY MUSIC (FULL VOLUME)</button>
+
+  <!-- LOCK GATE OVERLAY -->
+  <div id="lockOverlay" class="lock-overlay">
+    <div class="top-socials">
+      <a href="https://tiktok.com" target="_blank" class="soc-link">🎵 TikTok</a>
+      <a href="mailto:kentoynibai@gmail.com" class="soc-link">✉️ Gmail</a>
+      <a href="https://facebook.com" target="_blank" class="soc-link">📘 Facebook</a>
+    </div>
+
+    <a href="https://youtube.com" target="_blank" class="yt-logo-box">
+      <span class="yt-icon">▶</span>
+      <div>
+        <h1 class="reggae-title">KENTOYNIBAI</h1>
+        <span class="yt-sub">https://youtube.com</span>
+      </div>
+    </a>
+
+    <div class="notice-box">
+      <h2 class="welcome-sign">🌴 WELCOME SA REGGAE & ROCK VIBES! 🎸</h2>
+      <p>Walay na kinahanglan og Log-in o Register! I-scan lang ang QR Code ug i-connect ang social media aron maka-sulod og <strong>LIBRE</strong>.</p>
+      <div class="warning-banner">
+        ⚠️ <strong>WARNING:</strong> Sunda ang saktong proseso! I-connect ang social media ug mo-SUBSCRIBE sa <strong>https://youtube.com</strong> aron ma-unlock ang website.
+      </div>
+    </div>
+
+    <div class="gate-grid">
+      <!-- Left: Connect Socials -->
+      <div class="panel">
+        <h3>1. I-CONNECT ANG SOCIAL MEDIA</h3>
+        <button type="button" class="connect-btn" id="btnTik">
+          <span>🎵 Connect TikTok</span><span class="tag" id="tagTik">PENDING</span>
+        </button>
+        <button type="button" class="connect-btn" id="btnGm">
+          <span>✉️ Connect Gmail</span><span class="tag" id="tagGm">PENDING</span>
+        </button>
+        <button type="button" class="connect-btn" id="btnFb">
+          <span>📘 Connect Facebook</span><span class="tag" id="tagFb">PENDING</span>
+        </button>
+      </div>
+
+      <!-- Center: QR Code -->
+      <div class="panel qr-panel">
+        <div class="scan-sign">📲 I-SCAN PARA MAKA-SULOD OG LIBRE</div>
+        <div class="qr-box" id="qrBox">
+          <div class="laser"></div>
+          <img src="https://qrserver.com" alt="QR Code">
+        </div>
+        <button type="button" class="qr-btn" id="qrBtn">✅ I-CLICK KUNG NA-SCAN NA</button>
+      </div>
+
+      <!-- Right: Subscribe & Unlock -->
+      <div class="panel">
+        <h3>2. SUBSCRIBE & UNLOCK</h3>
+        <a href="https://youtube.com" target="_blank" class="sub-btn" id="ytSubBtn">🔔 SUBSCRIBE SA YOUTUBE</a>
+        <label class="check-row">
+          <input type="checkbox" id="subCheck">
+          <span>Nag-subscribe na ko sa <strong>https://youtube.com</strong></span>
+        </label>
+        <button type="button" class="unlock-btn" id="unlockBtn">🔓 UNLOCK WEBSITE</button>
+        <div id="gateWarn" class="gate-warn hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN UNLOCKED DASHBOARD -->
+  <main id="dashboard" class="dashboard blurred">
+    <nav class="nav-bar">
+      <div style="font-weight:900; color:var(--gold);">🔥 KENTOYNIBAI HUB</div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span class="pill">⭐ Points: <strong id="pts">0</strong></span>
+        <span class="pill">🔥 Streak: <strong id="streak">1</strong> Day(s)</span>
+        <button type="button" class="btn btn-r" id="lockBtn">🔒 Lock Website</button>
+      </div>
+    </nav>
+
+    <section class="hero-card">
+      <div class="cover" id="coverImg">
+        <label class="upload-lbl">📷 Change Cover <input type="file" id="coverInput" accept="image/*" hidden></label>
+      </div>
+      <div class="profile-row">
+        <div class="avatar-box">
+          <img id="avatarImg" src="https://dicebear.com" alt="Profile">
+          <label class="upload-lbl" style="right:-5px; bottom:0; padding:3px 6px; border-radius:50%;">📷 <input type="file" id="avatarInput" accept="image/*" hidden></label>
+        </div>
+        <div>
+          <h2>BisayaVibes Supporter <span id="vipBadge" class="vip-tag hidden">👑 VIP TOP 1 LOYAL SUPPORTER ✔</span></h2>
+          <p id="socStatus" style="font-size:0.82rem; color:#bbb;">Connected: None</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h3>🤝 DAILY INVITE & STREAK (50 Invites = 15 PTS)</h3>
+        <p style="font-size:0.82rem; color:#ccc;">Matag 50 ka tao sa usa ka adlaw = <strong>+15 Points</strong>. Ayaw putla ang Daily Invite Sign-in!</p>
+        <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-top:8px;">
+          <span>Today: <strong id="invToday">0</strong> / 50</span>
+          <span>Total Invites: <strong id="invTotal">0</strong></span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" id="invBar"></div></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-g" id="inv1Btn">➕ Invite 1</button>
+          <button type="button" class="btn btn-y" id="inv50Btn">🚀 +50 Invites (+15 PTS)</button>
+          <button type="button" class="btn btn-r" id="missDayBtn">⚠️ Missed Day (Reset)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🎤 REQUEST SONG & LYRICS (5 PTS)</h3>
+        <form id="reqForm">
+          <select id="rGenre">
+            <option value="Reggae Bisaya">Reggae Bisaya</option>
+            <option value="Rock">Rock</option>
+            <option value="Emotional">Emotional</option>
+            <option value="Hip-Hop / Rap">Hip-Hop / Rap</option>
+            <option value="Jazz">Jazz</option>
+          </select>
+          <input type="text" id="rKey" placeholder="Elemental Key / Style (e.g. A Minor, Heavy Bass)" required>
+          <textarea id="rLyrics" rows="2" placeholder="Isulat ang imong requested lyrics..." required></textarea>
+          <button type="submit" class="btn btn-y" style="width:100%;">🎵 SUBMIT REQUEST (-5 PTS)</button>
+        </form>
+        <div id="reqList" style="font-size:0.8rem; margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <h2 style="color:var(--green); margin-bottom:12px;">🎶 TOP REGGAE BISAYA & LYRICS VIDEO ROCK</h2>
+    <div id="mediaGrid" class="media-grid"></div>
+  </main>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
